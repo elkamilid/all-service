@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>All Service · home</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #1e2b3a;
+      line-height: 1.5;
+    }
+
+    /* LOGIN HEADER (sticky + modern) dengan NAV BURGER */
+    .top-bar {
+      background: white;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      background: #2563eb;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      box-shadow: 0 6px 10px rgba(37,99,235,0.2);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+    }
+    .logo-text span {
+      color: #2563eb;
+    }
+
+    /* Container untuk login group dan burger */
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* login card in header - TANPA PASSWORD */
+    .login-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f0f4fe;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      border-radius: 40px;
+    }
+
+    .login-group i {
+      color: #2563eb;
+      font-size: 1rem;
+    }
+
+    .login-group input {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0;
+      width: 130px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .login-group input::placeholder {
+      color: #5f7da0;
+      font-weight: 400;
+    }
+
+    .login-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .login-btn:hover {
+      background: #1d4ed8;
+      transform: scale(1.02);
+    }
+    
+    /* Tampilan setelah login */
+    .user-greeting {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0f4fe;
+      padding: 0.3rem 1rem 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    
+    .user-greeting i {
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+    
+    .logout-btn {
+      background: transparent;
+      border: 1px solid #2563eb;
+      color: #2563eb;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 5px;
+    }
+    
+    .logout-btn:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    /* NAV BURGER MENU */
+    .burger-menu {
+      display: flex;
+      align-items: center;
+    }
+    
+    .burger-icon {
+      width: 42px;
+      height: 42px;
+      background: #f0f4fe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #2563eb;
+      font-size: 1.3rem;
+    }
+    
+    .burger-icon:hover {
+      background: #2563eb;
+      color: white;
+    }
+    
+    /* Burger dropdown menu */
+    .burger-dropdown {
+      position: absolute;
+      top: 80px;
+      right: 1.5rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+      width: 240px;
+      padding: 0.8rem 0;
+      display: none;
+      z-index: 100;
+      border: 1px solid #eef3fc;
+    }
+    
+    .burger-dropdown.show {
+      display: block;
+    }
+    
+    .burger-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.9rem 1.5rem;
+      color: #1e2b3a;
+      text-decoration: none;
+      transition: 0.1s;
+      font-weight: 500;
+    }
+    
+    .burger-dropdown a i {
+      width: 24px;
+      color: #2563eb;
+      font-size: 1.1rem;
+    }
+    
+    .burger-dropdown a:hover {
+      background: #f0f7ff;
+    }
+    
+    .burger-dropdown hr {
+      margin: 0.5rem 0;
+      border: none;
+      border-top: 1px solid #edf2f9;
+    }
+
+    /* SLIDE BANNER */
+    .slider-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 1.8rem auto 1.2rem;
+      padding: 0 16px;
+    }
+
+    .slider-wrapper {
+      overflow: hidden;
+      border-radius: 28px;
+      box-shadow: 0 20px 30px -10px rgba(0,30,60,0.15);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 20px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: #2563eb;
+      width: 26px;
+    }
+
+    /* icon pilihan layanan (service grid) - DIPERBARUI */
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 2rem 0 0.5rem 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-title i {
+      color: #2563eb;
+      margin-right: 8px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding: 1.2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 26px;
+      padding: 1.6rem 0.5rem;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      border: 1px solid #f0f3f9;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #b3cdff;
+      box-shadow: 0 20px 25px -8px rgba(37,99,235,0.15);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: #2563eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: #4a5f7a;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* cara order (langkah simpel) */
+    .order-steps {
+      background: white;
+      border-radius: 40px 40px 20px 20px;
+      margin: 1.8rem 1rem;
+      padding: 2rem 1.2rem;
+      box-shadow: 0 8px 22px #e9edf5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem 1.5rem;
+    }
+
+    .step-item {
+      flex: 1 1 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .step-num {
+      background: #2563eb;
+      color: white;
+      width: 48px;
+      height: 48px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 8px 12px #b3d0ff;
+    }
+
+    .step-item h4 {
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .step-item p {
+      color: #3b4e66;
+      font-size: 0.9rem;
+    }
+
+    /* TESTIMONI slider - DIPERBARUI */
+    .testimoni-wrap {
+      max-width: 1100px;
+      margin: 2rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .testi-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 1.4rem;
+      padding: 1.2rem 0.5rem 2rem;
+      scrollbar-width: thin;
+      scrollbar-color: #2563eb #dbe7fe;
+      -webkit-overflow-scrolling: touch;
+    }
+    .testi-grid::-webkit-scrollbar {
+      height: 6px;
+    }
+    .testi-grid::-webkit-scrollbar-thumb {
+      background: #2563eb;
+      border-radius: 20px;
+    }
+
+    .testi-card {
+      background: white;
+      min-width: 270px;
+      max-width: 300px;
+      padding: 1.8rem 1.4rem;
+      border-radius: 32px;
+      box-shadow: 0 15px 25px #d9e2f0;
+      flex-shrink: 0;
+      border: 1px solid white;
+    }
+
+    .testi-card i.fa-quote-left {
+      color: #2563eb30;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .testi-card p {
+      font-style: italic;
+      margin: 0.5rem 0 1rem;
+      color: #1e293b;
+    }
+
+    .testi-user {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .testi-user img {
+      width: 44px;
+      height: 44px;
+      border-radius: 44px;
+      background: #2563eb20;
+      object-fit: cover;
+    }
+    .testi-user span {
+      font-weight: 600;
+    }
+    .stars {
+      color: #fbbf24;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* MOBILE FOOTER - dengan TikTok */
+    .mobile-footer {
+      background: white;
+      border-top: 2px solid #eef3fc;
+      padding: 0.8rem 1rem;
+      margin-top: 2rem;
+      width: 100%;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.02);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      color: #4d627a;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .footer-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .footer-icons a {
+      color: #2b3b50;
+      background: #ecf2fc;
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+    .footer-icons a:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .right-section {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .login-group {
+        flex: 1;
+        justify-content: space-between;
+      }
+      .login-group input {
+        width: 100%;
+      }
+      .burger-dropdown {
+        right: 1rem;
+        width: 220px;
+      }
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .order-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.8rem;
+      }
+      .step-item {
+        width: 100%;
+      }
+      .section-title {
+        margin-left: 0.8rem;
+        font-size: 1.5rem;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 681px) and (max-width: 900px) {
+      .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* dummy background untuk slide */
+    .slide-bg-1 { background: #b3d0ff; display: flex; align-items: center; justify-content: center; color: #103c7c; font-size: 2rem; font-weight: 800; height: 240px; background-image: linear-gradient(145deg, #99bcff, #c3dcff); }
+    .slide-bg-2 { background: #c9e1fe; display: flex; align-items: center; justify-content: center; color: #103c7c; font-size: 2rem; font-weight: 800; height: 240px; background-image: linear-gradient(145deg, #f9d3b0, #ffd6a9); }
+    .slide-bg-3 { background: #c1e5d8; display: flex; align-items: center; justify-content: center; color: #1d5e3f; font-size: 2rem; font-weight: 800; height: 240px; background-image: linear-gradient(145deg, #bce3cf, #d3f0e2); }
+    
+    .avatar-dummy {
+      background: #2563eb30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header dengan LOGIN (tanpa password) dan NAV BURGER -->
+  <header class="top-bar">
+    <div class="logo-area">
+      <div class="logo-icon">A</div>
+      <div class="logo-text">All <span>Service</span></div>
+    </div>
+    
+    <div class="right-section">
+      <!-- fitur 1: LOGIN - TANPA PASSWORD -->
+      <div id="loginContainer">
+        <!-- Akan diisi oleh JavaScript: form login atau greeting -->
+      </div>
+      
+      <!-- NAV BURGER di sebelah icon login -->
+      <div class="burger-menu">
+        <div class="burger-icon" id="burgerToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+        <!-- Burger dropdown menu -->
+        <div class="burger-dropdown" id="burgerDropdown">
+          <a href="#"><i class="fas fa-house"></i> Beranda</a>
+          <a href="#"><i class="fas fa-wrench"></i> Layanan</a>
+          <a href="#"><i class="fas fa-clipboard-list"></i> Cara Order</a>
+          <a href="#"><i class="fas fa-star"></i> Testimoni</a>
+          <hr>
+          <a href="#"><i class="fas fa-circle-info"></i> Tentang Kami</a>
+          <a href="#"><i class="fas fa-headset"></i> Hubungi</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- fitur 2: SLIDE (dengan dots) -->
+  <div class="slider-container">
+    <div class="slider-wrapper">
+      <div class="slides" id="slides">
+        <div class="slide"><div class="slide-bg-1">⚡ Layanan Cepat ⚡</div></div>
+        <div class="slide"><div class="slide-bg-2">✨ Teknisi Profesional ✨</div></div>
+        <div class="slide"><div class="slide-bg-3">🛡️ Garansi 100% 🛡️</div></div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </div>
+
+  <!-- fitur 3: ICON PILIHAN LAYANAN - DIPERBARUI -->
+  <h2 class="section-title"><i class="fas fa-circle-nodes"></i> pilihan layanan</h2>
+  <div class="service-grid">
+    <div class="service-card"><i class="fas fa-hand-sparkles"></i><h3>Pijat</h3><p>pijat tradisional & relaksasi</p></div>
+    <div class="service-card"><i class="fas fa-car"></i><h3>Supir</h3><p>supir pribadi & travel</p></div>
+    <div class="service-card"><i class="fas fa-hard-hat"></i><h3>Tukang Bangunan</h3><p>renovasi & bangun rumah</p></div>
+    <div class="service-card"><i class="fas fa-wind"></i><h3>Service AC</h3><p>bersih & bongkar pasang</p></div>
+    <div class="service-card"><i class="fas fa-bolt"></i><h3>Listrik</h3><p>instalasi & perbaikan</p></div>
+    <div class="service-card"><i class="fas fa-broom"></i><h3>Cleaning</h3><p>bersih rumah & kantor</p></div>
+    <div class="service-card"><i class="fas fa-tshirt"></i><h3>Laundry</h3><p>cuci setrika kiloan</p></div>
+    <div class="service-card"><i class="fas fa-truck"></i><h3>Jasa Pindahan</h3><p>rumah, kantor, kos</p></div>
+  </div>
+
+  <!-- fitur 4: CARA ORDER -->
+  <h2 class="section-title"><i class="fas fa-clipboard-list"></i> cara order</h2>
+  <div class="order-steps">
+    <div class="step-item"><div class="step-num">1</div><h4>Pilih layanan</h4><p>klik icon kebutuhan</p></div>
+    <div class="step-item"><div class="step-num">2</div><h4>Hubungi via WA</h4><p>+62 812-3456-7890</p></div>
+    <div class="step-item"><div class="step-num">3</div><h4>Teknisi tiba</h4><p>survey & perbaikan</p></div>
+    <div class="step-item"><div class="step-num">4</div><h4>Bayar di tempat</h4><p>atau transfer</p></div>
+  </div>
+
+  <!-- fitur 5: TESTIMONI - DIPERBARUI -->
+  <h2 class="section-title"><i class="fas fa-star"></i> testimoni</h2>
+  <div class="testimoni-wrap">
+    <div class="testi-grid">
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Pijatnya enak banget, tukang pijatnya profesional dan sopan. Badan jadi segar lagi!</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Sari W. <div class="stars">★★★★★</div></span></div>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Supirnya ramah dan hati-hati, bener-bener tepat waktu. Langganan tiap minggu.</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Bambang <div class="stars">★★★★★</div></span></div>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Tukang bangunannya rapih, kerja cepet, harga pas. Rumah jadi keliatan baru.</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Hendra <div class="stars">★★★★★</div></span></div>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Service AC cepat dingin lagi, teknisi datang tepat waktu. Recomended banget!</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Dewi <div class="stars">★★★★☆</div></span></div>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Laundry wangi dan rapih, bersih banget. Langganan keluarga sekarang.</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Ratna <div class="stars">★★★★★</div></span></div>
+      </div>
+      <div class="testi-card">
+        <i class="fas fa-quote-left"></i>
+        <p>Jasa pindahan handal, barang aman semua, harganya bersahabat. Makasih All Service!</p>
+        <div class="testi-user"><div class="avatar-dummy" style="width:44px;height:44px;border-radius:44px;"><i class="fas fa-user"></i></div><span>Fajar <div class="stars">★★★★★</div></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- fitur 6: MOBILE FOOTER dengan TikTok -->
+  <footer class="mobile-footer">
+    <div class="footer-content">
+      <div class="footer-copy">
+        <i class="far fa-copyright"></i> 2025 All Service
+        <span>| semua layanan tersedia</span>
+      </div>
+      <div class="footer-icons">
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- interaktivitas -->
+  <script>
+    (function() {
+      // State login
+      let isLoggedIn = false;
+      let username = '';
+      
+      // Elemen container login
+      const loginContainer = document.getElementById('loginContainer');
+      
+      // Fungsi render login atau greeting
+      function renderLoginSection() {
+        if (isLoggedIn) {
+          // Tampilkan Halo, User + tombol logout
+          loginContainer.innerHTML = `
+            <div class="user-greeting">
+              <i class="fas fa-user-circle"></i>
+              <span>Halo, ${username}</span>
+              <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+          `;
+          
+          // Event listener untuk logout
+          document.getElementById('logoutBtn')?.addEventListener('click', function() {
+            isLoggedIn = false;
+            username = '';
+            renderLoginSection();
+          });
+        } else {
+          // Tampilan form login (tanpa password)
+          loginContainer.innerHTML = `
+            <div class="login-group">
+              <i class="fas fa-user"></i>
+              <input type="text" placeholder="nama" id="loginUser" value="User">
+              <button class="login-btn" id="loginBtn"><i class="fas fa-arrow-right-to-bracket"></i> Login</button>
+            </div>
+          `;
+          
+          // Event listener untuk login
+          document.getElementById('loginBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            const userField = document.getElementById('loginUser');
+            username = userField ? userField.value.trim() : 'User';
+            if (username === '') username = 'User';
+            
+            isLoggedIn = true;
+            renderLoginSection();
+            
+            // Tutup burger dropdown jika terbuka
+            if (burgerDropdown) burgerDropdown.classList.remove('show');
+          });
+        }
+      }
+      
+      // Render awal
+      renderLoginSection();
+
+      // BURGER MENU TOGGLE
+      const burgerToggle = document.getElementById('burgerToggle');
+      const burgerDropdown = document.getElementById('burgerDropdown');
+      
+      if (burgerToggle && burgerDropdown) {
+        burgerToggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          burgerDropdown.classList.toggle('show');
+        });
+        
+        // Click outside to close
+        document.addEventListener('click', function(e) {
+          if (!burgerToggle.contains(e.target) && !burgerDropdown.contains(e.target)) {
+            burgerDropdown.classList.remove('show');
+          }
+        });
+        
+        // Prevent closing when clicking inside dropdown
+        burgerDropdown.addEventListener('click', function(e) {
+          e.stopPropagation();
+        });
+      }
+
+      // SLIDER
+      const slides = document.getElementById('slides');
+      const dots = document.querySelectorAll('.dot');
+      if (slides && dots.length) {
+        let currentIndex = 0;
+        const totalSlides = dots.length;
+
+        function updateSlide(index) {
+          if (index < 0) index = 0;
+          if (index >= totalSlides) index = totalSlides - 1;
+          slides.style.transform = `translateX(-${index * 100}%)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+          currentIndex = index;
+        }
+
+        dots.forEach((dot, idx) => {
+          dot.addEventListener('click', () => updateSlide(idx));
+        });
+
+        setInterval(() => {
+          let next = (currentIndex + 1) % totalSlides;
+          updateSlide(next);
+        }, 4000);
+      }
+
+      // Service cards - DIPERBARUI dengan layanan baru
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const title = card.querySelector('h3')?.innerText || 'layanan';
+          alert(`Kamu memilih layanan: ${title}\nUntuk order, ikuti cara order.`);
+        });
+      });
+
+      // Footer icons
+      const footerIcons = document.querySelectorAll('.footer-icons a');
+      footerIcons.forEach(icon => {
+        icon.addEventListener('click', (e) => {
+          e.preventDefault();
+          const network = icon.getAttribute('aria-label') || 'sosmed';
+          alert(`📱 Terhubung ke ${network} All Service (demo)`);
+        });
+      });
+
+      // Order steps
+      const steps = document.querySelectorAll('.step-item');
+      steps.forEach(step => {
+        step.addEventListener('click', () => {
+          const stepName = step.querySelector('h4')?.innerText || '';
+          alert(`Langkah: ${stepName} – silakan hubungi WA kami.`);
+        });
+      });
+      
+      // Burger menu items
+      const burgerLinks = document.querySelectorAll('.burger-dropdown a');
+      burgerLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const text = this.innerText.trim();
+          alert(`Menu: ${text} (halaman demo)`);
+          burgerDropdown.classList.remove('show');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
